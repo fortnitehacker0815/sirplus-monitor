@@ -84,6 +84,7 @@ deshalb prüft der Monitor den Bestand **reihum**: pro Lauf höchstens 40 Produk
 Neue und lange nicht geprüfte Produkte kommen zuerst dran. Nach etwa 9 Läufen ist jedes Produkt einmal geprüft.
 Bremst SirPlus („zu viele Anfragen“), hört der Monitor für diesen Lauf auf und macht beim nächsten weiter.
 
+- **Hinweis:** SirPlus gibt den Bestand höchstens als **156** an. Das Dashboard zeigt das als „156+“, gemeint ist also „156 oder mehr“. Negative Werte (interne Buchungen bei SirPlus) werden nicht angezeigt.
 - **Dashboard:** Jede Kachel zeigt „X auf Lager“, knappe Produkte erscheinen rot mit 🔥. Die Tabelle hat eine sortierbare Spalte „Bestand“.
 - **🔥 Nur noch wenige:** Push-Nachricht, sobald ein Produkt auf 5 Stück oder weniger fällt (einmalig, nicht bei jeder weiteren Abnahme).
 - Einstellbar unter *Settings → Secrets and variables → Actions → Variables*:

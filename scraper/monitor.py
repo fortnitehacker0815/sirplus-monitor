@@ -49,6 +49,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; shop-price-monitor/1.0)"
 STOCK_PER_RUN = int(os.environ.get("STOCK_PER_RUN") or "40")   # Produktseiten pro Lauf
 STOCK_PAUSE = 2.0                                               # Sekunden zwischen Abrufen
 LOW_STOCK = int(os.environ.get("LOW_STOCK") or "5")             # ab hier "nur noch wenige"
+STOCK_CAP = 156             # SirPlus zeigt höchstens 156 an (= "156 oder mehr")
 
 
 # --------------------------------------------------------------------------- #
@@ -98,7 +99,8 @@ def fetch_stock_page(url: str) -> dict[str, int] | None:
         return {}
     except Exception:  # noqa: BLE001
         return {}
-    return {vid: int(q) for vid, q in
+    # Negative Werte sind interne Buchungswerte von SirPlus (kein echter Bestand) → unbekannt
+    return {vid: (int(q) if int(q) >= 0 else None) for vid, q in
             _re.findall(r'"id":(\d{6,}),[^{}]*?"inventory_quantity":(-?\d+)', page)}
 
 
@@ -467,6 +469,7 @@ def main() -> int:
             "history": history.get(vid, []),
             "stock": stock.get(vid, {}).get("qty"),
             "stock_checked": stock.get(vid, {}).get("ts"),
+            "stock_cap": STOCK_CAP,
         })
     catalog.sort(key=lambda x: x["title"].lower())
 
