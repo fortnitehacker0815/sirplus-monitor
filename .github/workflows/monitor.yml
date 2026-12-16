@@ -26,6 +26,8 @@ jobs:
       - name: Katalog prüfen
         env:
           NOTIFY_TYPES: ${{ vars.NOTIFY_TYPES }}
+          LOW_STOCK: ${{ vars.LOW_STOCK }}
+          STOCK_PER_RUN: ${{ vars.STOCK_PER_RUN }}
           MIN_PRICE_CHANGE_PCT: ${{ vars.MIN_PRICE_CHANGE_PCT }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
