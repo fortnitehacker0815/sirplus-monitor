@@ -247,7 +247,8 @@ LABELS = {
 
 def notify_types() -> set[str]:
     # GitHub übergibt nicht gesetzte Variablen als "" → dann Standardwert nehmen
-    raw = os.environ.get("NOTIFY_TYPES") or "new,price_drop,price_up,discount,back_in_stock,low_stock"
+    raw = os.environ.get("NOTIFY_TYPES") or "new,price_drop,price_up,discount,back_in_stock"
+    # "low_stock" (Bestand) bewusst ohne Push – nur im Dashboard sichtbar
     return {t.strip() for t in raw.split(",") if t.strip()}
 
 

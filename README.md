@@ -86,7 +86,7 @@ Bremst SirPlus („zu viele Anfragen“), hört der Monitor für diesen Lauf auf
 
 - **Hinweis:** SirPlus gibt den Bestand höchstens als **156** an. Das Dashboard zeigt das als „156+“, gemeint ist also „156 oder mehr“. Negative Werte (interne Buchungen bei SirPlus) werden nicht angezeigt.
 - **Dashboard:** Jede Kachel zeigt „X auf Lager“, knappe Produkte erscheinen rot mit 🔥. Die Tabelle hat eine sortierbare Spalte „Bestand“.
-- **🔥 Nur noch wenige:** Push-Nachricht, sobald ein Produkt auf 5 Stück oder weniger fällt (einmalig, nicht bei jeder weiteren Abnahme).
+- **🔥 Nur noch wenige:** Eintrag im Dashboard-Feed, sobald ein Produkt auf 5 Stück oder weniger fällt. **Keine Push-Nachricht.** Wer sie doch möchte, ergänzt `low_stock` in der Variable `NOTIFY_TYPES`.
 - Einstellbar unter *Settings → Secrets and variables → Actions → Variables*:
   `LOW_STOCK` (Schwelle, Standard 5) und `STOCK_PER_RUN` (Produktseiten pro Lauf, Standard 40).
 
