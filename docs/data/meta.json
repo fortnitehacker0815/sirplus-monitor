@@ -1,11 +1,11 @@
 {
  "shop": "https://sirplus.de",
- "last_run": "2026-12-23T10:00:48+00:00",
- "last_change": "2026-12-23T10:00:48+00:00",
- "products": 317,
- "variants": 331,
- "last_run_events": 1,
+ "last_run": "2026-12-23T10:30:46+00:00",
+ "last_change": "2026-12-23T10:30:46+00:00",
+ "products": 332,
+ "variants": 346,
+ "last_run_events": 15,
  "started": "2026-11-20T10:11:23+00:00",
  "stock_checked_this_run": 40,
- "stock_known": 326
+ "stock_known": 341
 }
